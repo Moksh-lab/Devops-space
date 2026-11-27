@@ -1,0 +1,36 @@
+replicaCount: 2
+
+image:
+  repository: 862015548479.dkr.ecr.ap-southeast-2.amazonaws.com/devpulse
+  tag: latest
+  pullPolicy: Always
+
+imagePullSecrets:
+  - name: ecr-secret
+
+service:
+  type: NodePort
+  port: 8000
+  targetPort: 8000
+  nodePort: 30080
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# Liveness aur Readiness probes (Kubernetes Health Checks)
+probes:
+  liveness:
+    path: /healthz
+    port: 8000
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  readiness:
+    path: /readyz
+    port: 8000
+    initialDelaySeconds: 5
+    periodSeconds: 5

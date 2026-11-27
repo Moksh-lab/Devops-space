@@ -36,6 +36,24 @@ resource "aws_security_group" "devpulse_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # Kubernetes NodePort Range / App NodePort (Port 30080)
+  ingress {
+    description = "K8s NodePort Access"
+    from_port   = 30080
+    to_port     = 30080
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # ArgoCD Web UI (Port 8080)
+  ingress {
+    description = "ArgoCD Web UI"
+    from_port   = 8080
+    to_port     = 8080
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   # Outbound rule (Server internet se packages download kar sake)
   egress {
     from_port   = 0
