@@ -54,6 +54,24 @@ resource "aws_security_group" "devpulse_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # Prometheus NodePort (Port 30090)
+  ingress {
+    description = "Prometheus UI"
+    from_port   = 30090
+    to_port     = 30090
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # Grafana NodePort (Port 30300)
+  ingress {
+    description = "Grafana Dashboard"
+    from_port   = 30300
+    to_port     = 30300
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   # Outbound rule (Server internet se packages download kar sake)
   egress {
     from_port   = 0
